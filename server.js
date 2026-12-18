@@ -13,9 +13,16 @@ app.use(express.json());
 // Database connection
 connectDB();
 
-// Room routes
+// Module 1 - Room Management
 app.use("/api/rooms", require("./routes/roomRoutes"));
 
+// Module 2 - Customer Management
+app.use("/api/customers", require("./routes/customerRoutes"));
+
+// Module 3 - Booking Management
+app.use("/api/bookings", require("./routes/bookingRoutes"));
+
+// Server
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
